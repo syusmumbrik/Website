@@ -9,8 +9,8 @@
 
 ## Ссылки
 
-* [Опубликованный сайт «Катюшкин нейлс»]([https://example.com](https://syusmumbrik.github.io/Website/index.html#master))
-* [Макет проекта в Figma](**https://www.figma.com**https://www.figma.com/design/oq61aoxTxFmreBHVQwdNzd/Untitled?node-id=0-1&t=GMxXBrpS6rGHGImh-1)
+* [Опубликованный сайт «Катюшкин нейлс»](https://syusmumbrik.github.io/Website/index.html#master)
+* [Макет проекта в Figma](www.figma.com/design/oq61aoxTxFmreBHVQwdNzd/Untitled?node-id=0-1&t=GMxXBrpS6rGHGImh-1)
 
 ## Страницы
 
