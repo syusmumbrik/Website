@@ -1,0 +1,869 @@
+/* СТРАНИЦА «СВОБОДНЫЕ ОКОШКИ» — отдельная страница Катюшкин нейлс.
+   Раскладка страницы собрана на сетке Bootstrap: container, row, col-*.
+   Собственных @media здесь нет: колонки перестраивают классы Bootstrap,
+   а размеры текут через clamp() и vw. */
+
+/* 1. ПЕРЕМЕННЫЕ, СБРОС И СЛУЖЕБНЫЕ КЛАССЫ */
+
+:root {
+  --navy: #031927;
+  --red: #bb1100;
+  --red-dark: #970e00;
+  --panel: #365667;
+  --paper: #fafafa;
+  --sky: #9ed0f1;
+  --container: 1364px;
+  --font-display: "Most Wazted", "Segoe Script", cursive;
+  --font-kontrabanda: "Kontrabanda", "Helvetica Neue", Arial, sans-serif;
+  --font-helvetica: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* ширина контента как у остальных страниц проекта: до 1364px и с воздухом по краям.
+   padding Bootstrap остаётся, поэтому строки сетки не выходят за пределы экрана. */
+.slots-page .container {
+  width: min(var(--container), calc(100% - clamp(32px, 8vw, 96px)));
+  max-width: none;
+  margin-inline: auto;
+}
+
+body.slots-page {
+  margin: 0;
+  overflow-x: hidden;
+  background: var(--paper);
+  color: var(--navy);
+  font-family: var(--font-helvetica);
+  font-size: 16px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.slots-page img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.slots-page a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.slots-page h1,
+.slots-page h2,
+.slots-page h3,
+.slots-page p,
+.slots-page figure {
+  margin: 0;
+}
+
+/* поля: убираем браузерную рамку, она не нужна */
+.slots-page fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.slots-page legend {
+  float: none;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.slots-page :focus-visible {
+  outline: 3px solid #ffcf4d;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* ссылка «перейти к содержанию» видна только при фокусе с клавиатуры */
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 16px;
+  z-index: 100;
+  transform: translateY(-120%);
+  padding: 12px 20px;
+  border-radius: 0 0 8px 8px;
+  background: #ffffff;
+  color: var(--navy);
+  font-weight: 600;
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* 2. ВЕРХ СТРАНИЦЫ: ФОН, ШАПКА И ЗАГОЛОВОК */
+
+.slots-top {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* декоративный слой из макета: два больших пятна и зернистая текстура */
+.slots-art {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.slots-art img {
+  position: absolute;
+  max-width: none;
+}
+
+.slots-art__outer {
+  top: -78.54vw;
+  left: -9.9vw;
+  width: 119.84vw;
+}
+
+.slots-art__inner {
+  top: -21.88vw;
+  left: -9.32vw;
+  width: 118.7vw;
+}
+
+.slots-art__texture {
+  top: -13.9vw;
+  left: 0;
+  width: 65.625vw;
+  height: 79.375vw;
+  opacity: 0.45;
+  mix-blend-mode: overlay;
+  transform: scaleX(-1);
+}
+
+/* шапка поверх декора */
+.slots-header {
+  position: relative;
+  z-index: 4;
+  padding-top: clamp(16px, 1.25vw, 24px);
+}
+
+/* логотип-таблетка */
+.slots-logo {
+  display: inline-grid;
+  place-items: center;
+  height: clamp(30px, 1.8vw, 34px);
+  min-width: clamp(112px, 11.5vw, 210px);
+  padding-inline: clamp(5px, 0.73vw, 14px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 999px;
+  color: #ffffff;
+  font-family: var(--font-kontrabanda);
+  font-size: clamp(12px, calc(0.55vw + 10px), 19px);
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+}
+
+.slots-logo:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* навигация: ссылки сами переносятся, когда не хватает ширины */
+.slots-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px clamp(6px, 1.25vw, 24px);
+  color: #ffffff;
+  font-size: clamp(13px, 1.4vw, 24px);
+  line-height: 1.3;
+}
+
+.slots-nav a {
+  position: relative;
+  padding-block: 4px;
+  white-space: nowrap;
+  opacity: 0.95;
+}
+
+/* подчеркивание при наведении выезжает слева направо */
+.slots-nav a::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+
+.slots-nav a:hover::after,
+.slots-nav a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* кнопки проекта: шапка и большая кнопка записи */
+.slots-btn {
+  display: inline-grid;
+  place-items: center;
+  border: 0;
+  border-radius: 15px;
+  background: var(--red);
+  color: #ffffff;
+  font-family: var(--font-kontrabanda);
+  font-weight: 400;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.slots-btn:hover {
+  background: var(--red-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(187, 17, 0, 0.3);
+}
+
+.slots-btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.slots-btn--header {
+  min-width: clamp(112px, 10.94vw, 210px);
+  height: clamp(36px, 2.19vw, 42px);
+  padding-inline: clamp(10px, 1.2vw, 22px);
+  font-size: clamp(14px, 1.25vw, 24px);
+}
+
+/* заголовок страницы: рукописный шрифт, белый, по центру */
+.slots-hero {
+  position: relative;
+  z-index: 3;
+  padding: clamp(24px, 3.23vw, 62px) 0 clamp(30px, 3.65vw, 70px);
+}
+
+.slots-title {
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 4.58vw, 88px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: normal;
+  text-align: center;
+  text-transform: uppercase;
+  text-shadow: 0 2px 30px rgba(3, 25, 39, 0.18);
+}
+
+/* 3. ТЕМНАЯ ПАНЕЛЬ С ВЫБОРОМ УСЛУГ */
+
+.slots-panel {
+  position: relative;
+  padding: clamp(18px, 1.15vw, 22px) 0 clamp(34px, 2.9vw, 56px);
+  background: var(--panel);
+}
+
+.slots-panel > .container {
+  position: relative;
+  z-index: 3;
+}
+
+.slots-page .slots-panel__title {
+  margin: 0 0 clamp(12px, 1.04vw, 20px);
+  color: var(--navy);
+  font-size: clamp(28px, 2.5vw, 48px);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+/* строка услуги: белая карточка-переключатель, вся строка кликабельна */
+.slots-service {
+  display: block;
+  width: 100%;
+  margin: 0 0 8px;
+  padding: clamp(6px, 0.52vw, 10px) clamp(12px, 1.25vw, 24px) clamp(6px, 0.52vw, 10px) clamp(14px, 1.67vw, 32px);
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--navy);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.slots-service:last-child {
+  margin-bottom: 0;
+}
+
+.slots-service:hover {
+  background: #f3fbff;
+  box-shadow: 0 6px 22px rgba(3, 25, 39, 0.16);
+}
+
+.slots-service:focus-within {
+  outline: 3px solid #ffcf4d;
+  outline-offset: 3px;
+}
+
+.slots-service__row {
+  width: 100%;
+}
+
+.slots-service__name {
+  min-width: 0;
+  font-size: clamp(20px, 2.08vw, 40px);
+  line-height: 1.1;
+  overflow-wrap: break-word;
+}
+
+.slots-service__icon {
+  display: block;
+  width: clamp(40px, 3.44vw, 66px);
+  aspect-ratio: 1;
+}
+
+.slots-service__icon img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* выбранная услуга показывает голубую версию плюса из макета */
+.slots-service__icon .slots-service__icon-active {
+  display: none;
+}
+
+.slots-service input:checked ~ .slots-service__row .slots-service__icon-idle {
+  display: none;
+}
+
+.slots-service input:checked ~ .slots-service__row .slots-service__icon-active {
+  display: block;
+}
+
+/* наращивание: подпись слева, варианты длины справа */
+.slots-extension {
+  margin-top: 8px;
+}
+
+.slots-extension__label {
+  padding-top: clamp(0px, 0.52vw, 10px);
+  color: var(--navy);
+  font-size: clamp(24px, 2.08vw, 40px);
+  line-height: 1.2;
+}
+
+.slots-extension__length {
+  padding-top: clamp(0px, 0.52vw, 10px);
+}
+
+.slots-page .slots-length__title {
+  margin: 0 0 clamp(6px, 0.52vw, 8px);
+  color: var(--navy);
+  font-size: clamp(20px, 1.667vw, 32px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+/* строки длины ниже и компактнее основных услуг */
+.slots-service--length {
+  padding-top: clamp(4px, 0.31vw, 6px);
+  padding-bottom: clamp(4px, 0.31vw, 6px);
+}
+
+.slots-service--length .slots-service__name {
+  font-size: clamp(18px, 1.667vw, 32px);
+}
+
+.slots-service--length .slots-service__icon {
+  width: clamp(32px, 2.6vw, 50px);
+}
+
+/* «Когти» — отдельная строка под блоком наращивания */
+.slots-service--claws {
+  margin-top: clamp(14px, 1.25vw, 24px);
+  margin-bottom: 0;
+}
+
+/* 4. СВЕТЛАЯ СЕКЦИЯ: ДАННЫЕ КЛИЕНТА И КАЛЕНДАРЬ */
+
+.slots-data {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(30px, 2.4vw, 46px) 0 clamp(38px, 3.02vw, 58px);
+  background:
+    radial-gradient(70% 45% at 50% 0%, #dceffb 0%, rgba(220, 239, 251, 0) 75%),
+    var(--paper);
+}
+
+/* едва заметные круги продолжают декор верхней части */
+.slots-data::before {
+  content: "";
+  position: absolute;
+  top: -28%;
+  right: -12%;
+  width: min(70vw, 1100px);
+  aspect-ratio: 1;
+  border: 2px solid rgba(158, 208, 241, 0.35);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.slots-data::after {
+  content: "";
+  position: absolute;
+  bottom: -30%;
+  left: -14%;
+  width: min(48vw, 760px);
+  aspect-ratio: 1;
+  border: 2px solid rgba(158, 208, 241, 0.22);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.slots-data > .container {
+  position: relative;
+  z-index: 2;
+}
+
+.slots-data__title {
+  margin: 0 0 clamp(18px, 1.5vw, 28px);
+  font-size: clamp(26px, 2.08vw, 40px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.slots-field {
+  margin-bottom: clamp(14px, 1.25vw, 24px);
+}
+
+.slots-field:last-child {
+  margin-bottom: 0;
+}
+
+.slots-field__label {
+  display: block;
+  margin: 0;
+  font-size: clamp(20px, 1.667vw, 32px);
+  line-height: 1.2;
+}
+
+/* поле-линия как в макете: только нижняя граница */
+.slots-input {
+  display: block;
+  width: 100%;
+  padding: 0 0 clamp(4px, 0.42vw, 8px);
+  border: 0;
+  border-bottom: 1px solid var(--navy);
+  border-radius: 0;
+  background: transparent;
+  color: var(--navy);
+  font-family: inherit;
+  font-size: clamp(18px, 1.35vw, 26px);
+  line-height: 1.2;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.slots-input:focus {
+  outline: none;
+  border-bottom-color: var(--red);
+  box-shadow: 0 2px 0 var(--red);
+}
+
+.slots-total {
+  margin: clamp(24px, 2.08vw, 40px) 0 0;
+  font-size: clamp(24px, 2.08vw, 40px);
+  line-height: 1.2;
+}
+
+/* календарь: белая карточка, внутри — шапка месяца, сетка дней и подсказка */
+.slots-calendar {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(12px, 1vw, 18px);
+  min-height: clamp(260px, 23vw, 440px);
+  padding: clamp(16px, 1.8vw, 36px);
+  border-radius: 15px;
+  background: #ffffff;
+  box-shadow: 0 16px 40px rgba(3, 25, 39, 0.06);
+}
+
+.slots-calendar__head {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: clamp(4px, 0.42vw, 8px);
+}
+
+.slots-calendar__month {
+  margin: 0;
+  font-size: clamp(20px, 1.35vw, 26px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.slots-calendar__arrow {
+  display: grid;
+  place-items: center;
+  width: clamp(30px, 2.2vw, 42px);
+  height: clamp(30px, 2.2vw, 42px);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--navy);
+  font-size: clamp(19px, 1.35vw, 26px);
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.slots-calendar__arrow:hover {
+  background: #eef8ff;
+}
+
+/* семь дней в строке: Bootstrap row, а ширина колонки делится ровно на 7 */
+.slots-calendar__grid > .col {
+  flex: 0 0 auto;
+  width: calc(100% / 7);
+}
+
+.slots-day {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  margin: 0;
+}
+
+.slots-day__num {
+  display: grid;
+  place-items: center;
+  width: min(78%, 48px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #b0b0b0;
+  color: #ffffff;
+  font-size: clamp(11px, 2.8vw, 18px);
+  font-weight: 700;
+  line-height: 1;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* свободные дни — красные, занятые — серые */
+.slots-day:not(.slots-day--muted) .slots-day__num {
+  background: var(--red);
+  cursor: pointer;
+}
+
+.slots-day:not(.slots-day--muted):hover .slots-day__num {
+  background: var(--red-dark);
+  transform: scale(1.06);
+}
+
+.slots-day input:checked + .slots-day__num {
+  box-shadow: 0 0 0 3px var(--sky);
+}
+
+.slots-day:focus-within .slots-day__num {
+  box-shadow: 0 0 0 3px #ffcf4d;
+}
+
+.slots-day--muted .slots-day__num {
+  background: #b0b0b0;
+  cursor: not-allowed;
+}
+
+.slots-calendar__hint {
+  margin: 0;
+  font-size: clamp(12px, 0.9vw, 17px);
+  line-height: 1.2;
+}
+
+/* 5. КНОПКА ЗАПИСИ И КОТЫ */
+
+.slots-cta {
+  margin-top: clamp(28px, 2.5vw, 48px);
+}
+
+.slots-cta__cat {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+}
+
+.slots-cta__cat img {
+  width: clamp(46px, 12.65vw, 243px);
+  max-width: none;
+}
+
+.slots-cta__cat--left img {
+  transform: rotate(28.38deg);
+}
+
+.slots-cta__cat--right img {
+  transform: rotate(156.78deg) scaleY(-1);
+}
+
+.slots-btn--cta {
+  width: min(100%, 295px);
+  height: clamp(48px, 3.07vw, 59px);
+  padding-inline: clamp(18px, 2.5vw, 48px);
+  font-size: clamp(22px, 1.667vw, 32px);
+}
+
+/* 6. ПОДВАЛ */
+
+.slots-footer {
+  min-height: clamp(232px, 23.96vw, 460px);
+  padding: clamp(32px, 3.02vw, 58px) 0 clamp(28px, 2.55vw, 49px);
+  background: var(--navy);
+  color: #ffffff;
+  font-family: var(--font-helvetica);
+}
+
+.slots-footer__brand,
+.slots-footer__tagline {
+  text-align: center;
+  font-size: clamp(19px, 1.875vw, 36px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.slots-footer__tagline {
+  margin-top: clamp(8px, 1.25vw, 24px);
+}
+
+.slots-footer__rule {
+  height: 1px;
+  margin: clamp(10px, 0.68vw, 13px) 0 0;
+  border: 0;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.slots-footer__cols {
+  padding: clamp(16px, 1.25vw, 24px) 0 clamp(4px, 0.21vw, 4px);
+}
+
+.slots-footer__col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(8px, 1.3vw, 25px);
+  font-size: clamp(15px, 1.875vw, 36px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.slots-footer__col:first-child {
+  padding-left: clamp(0px, 1.1vw, 21px);
+}
+
+.slots-footer__col a {
+  transition: opacity 0.2s ease;
+}
+
+.slots-footer__col a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.slots-footer__address {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1.3vw, 25px);
+  margin: 0;
+  font-style: normal;
+}
+
+.slots-footer__copy {
+  padding-top: clamp(14px, 1.15vw, 22px);
+  text-align: center;
+  font-size: clamp(15px, 1.875vw, 36px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* 7. СООБЩЕНИЕ ОБ ОШИБКЕ И МОДАЛЬНОЕ ОКНО ЗАПИСИ */
+
+.slots-error {
+  margin: 0 0 clamp(10px, 0.85vw, 14px);
+  color: var(--red);
+  font-size: clamp(14px, 1vw, 18px);
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+}
+
+/* неверно заполненное поле подсвечивается нижней линией */
+.slots-input.is-invalid {
+  border-bottom-color: var(--red);
+  box-shadow: 0 2px 0 var(--red);
+}
+
+.slots-modal {
+  overflow: hidden;
+  border: 0;
+  border-radius: 18px;
+  background: #ffffff;
+  color: var(--navy);
+  font-family: var(--font-helvetica);
+  box-shadow: 0 30px 80px rgba(3, 25, 39, 0.26);
+}
+
+.slots-modal__head {
+  align-items: center;
+  padding: clamp(20px, 2vw, 32px) clamp(20px, 2.2vw, 36px) 0;
+  border-bottom: 0;
+}
+
+.slots-modal__title {
+  margin: 0;
+  font-size: clamp(24px, 2vw, 32px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.slots-modal__body {
+  padding: clamp(18px, 1.5vw, 24px) clamp(20px, 2.2vw, 36px) clamp(16px, 1.2vw, 20px);
+}
+
+.slots-summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  row-gap: clamp(8px, 0.8vw, 14px);
+  margin: 0;
+}
+
+.slots-summary dt,
+.slots-summary dd {
+  padding-bottom: clamp(8px, 0.8vw, 14px);
+  border-bottom: 1px solid rgba(3, 25, 39, 0.14);
+}
+
+.slots-summary dt:last-of-type,
+.slots-summary dd:last-of-type {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.slots-summary dt {
+  padding-right: clamp(12px, 1.5vw, 24px);
+  color: #526774;
+  font-size: clamp(13px, 0.95vw, 16px);
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.slots-summary dd {
+  margin: 0;
+  font-size: clamp(15px, 1.05vw, 18px);
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.slots-modal__total {
+  margin: clamp(20px, 1.6vw, 26px) 0 0;
+  font-size: clamp(19px, 1.5vw, 26px);
+  line-height: 1.2;
+  text-align: right;
+}
+
+.slots-modal__success {
+  padding: clamp(8px, 0.8vw, 14px) 0 clamp(4px, 0.4vw, 8px);
+  text-align: center;
+}
+
+.slots-modal__check {
+  display: grid;
+  place-items: center;
+  width: clamp(54px, 4.4vw, 68px);
+  height: clamp(54px, 4.4vw, 68px);
+  margin: 0 auto clamp(14px, 1.2vw, 20px);
+  border-radius: 50%;
+  background: var(--sky);
+  color: var(--navy);
+  font-size: clamp(26px, 2.2vw, 34px);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.slots-modal__success-title {
+  margin: 0 0 clamp(6px, 0.5vw, 10px);
+  font-size: clamp(20px, 1.6vw, 26px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.slots-modal__success-text {
+  margin: 0;
+  color: #526774;
+  font-size: clamp(14px, 1vw, 17px);
+  line-height: 1.45;
+}
+
+.slots-modal__foot {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: clamp(8px, 0.8vw, 14px);
+  padding: 0 clamp(20px, 2.2vw, 36px) clamp(20px, 2vw, 32px);
+  border-top: 0;
+}
+
+.slots-modal__back,
+.slots-modal__confirm {
+  min-width: clamp(120px, 9vw, 160px);
+  height: clamp(42px, 2.6vw, 50px);
+  padding-inline: clamp(14px, 1.2vw, 20px);
+  border-radius: 12px;
+  font-size: clamp(15px, 1.1vw, 18px);
+}
+
+.slots-modal__back {
+  border: 1px solid var(--navy);
+  background: transparent;
+  color: var(--navy);
+}
+
+.slots-modal__back:hover {
+  background: #eef8ff;
+  color: var(--navy);
+  box-shadow: none;
+  transform: none;
+}
+
+.slots-modal__confirm {
+  background: var(--red);
+}
+
+/* 8. ПОЯВЛЕНИЕ БЛОКОВ ПРИ ПРОКРУТКЕ
+   Классы добавляет effects.js */
+.slots-reveal {
+  opacity: 0;
+}
+
+.slots-reveal--shown {
+  animation: slots-reveal-up 720ms cubic-bezier(0.22, 1, 0.36, 1) var(--slots-reveal-delay, 0ms) both;
+}
+
+@keyframes slots-reveal-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
